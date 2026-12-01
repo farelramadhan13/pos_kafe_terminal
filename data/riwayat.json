@@ -1,0 +1,22 @@
+[
+  {
+    "waktu": "01-12-2026 06:44:54",
+    "jenis": "dine-in",
+    "nomor_meja": 3,
+    "items": [
+      {
+        "id": 1,
+        "nama": "test menu",
+        "harga": 12000,
+        "jumlah": 2,
+        "subtotal": 24000
+      }
+    ],
+    "subtotal": 24000,
+    "diskon": 0,
+    "pajak": 2400,
+    "total": 26400,
+    "pembayaran": 100000,
+    "kembalian": 73600
+  }
+]
