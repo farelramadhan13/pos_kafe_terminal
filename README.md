@@ -102,3 +102,6 @@ Ubah nilai `USERNAME` dan `PIN` di bagian atas `auth.py`.
 - [pyfiglet](https://pypi.org/project/pyfiglet/) — banner ASCII art
 - [pwinput](https://pypi.org/project/pwinput/) — input PIN tersamar
 - [colorama](https://pypi.org/project/colorama/) — dukungan warna di Windows
+  
+# pos_kafe_terminal
+pos(point of sale)/kasir kafe berbasis terminal
