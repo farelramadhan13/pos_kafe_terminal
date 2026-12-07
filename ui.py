@@ -64,10 +64,6 @@ def menu_kelola():
         ],
     ).ask()
 
- 
-def menu_
-
-
 def tampilkan_menu(daftar):
     """Print the menu list as a styled table."""
     if not daftar:
