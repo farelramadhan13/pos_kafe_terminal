@@ -74,8 +74,7 @@ def main():
         elif pilihan.startswith("2"):
             alur_transaksi()
         elif pilihan.startswith("3"):
-            struk.lihat_riwayat()
-
+            ui.tampilkan_riwayat_transaksi(struk.muat_riwayat())
 
 if __name__ == "__main__":
     main()

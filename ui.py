@@ -64,6 +64,9 @@ def menu_kelola():
         ],
     ).ask()
 
+ 
+def menu_
+
 
 def tampilkan_menu(daftar):
     """Print the menu list as a styled table."""
@@ -88,3 +91,26 @@ def tampilkan_menu(daftar):
         )
 
     console.print(table)
+
+def tampilkan_riwayat_transaksi(riwayat):
+  
+  if not riwayat:
+    info("Belum ada riwayat transaksi")
+    return
+
+  table = Table(title="Riwayat Transaksi", show_header=True, header_style="bold cyan")
+  table.add_column("no", justify="right", style="dim")
+  table.add_column("waktu")
+  table.add_column("jenis", style="cyan")
+  table.add_column("total", justify="right")
+
+  for i, daftar in enumerate(riwayat,start=1):
+    table.add_row(
+      str(i),
+      daftar["waktu"],
+      daftar["jenis"],
+      str(daftar["total"])
+    )
+
+  console.print(table)
+  
