@@ -1,6 +1,3 @@
-# struk.py
-# Receipt printing (rich) and transaction history.
-
 import datetime
 
 from rich import box
@@ -17,12 +14,10 @@ console = Console()
 
 
 def waktu_sekarang():
-    """Return the current date and time as a string."""
     return datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 
 
 def buat_record(keranjang, rincian, jenis_pesanan, pembayaran, kembalian):
-    """Build one transaction record to save in riwayat.json."""
     return {
         "waktu": waktu_sekarang(),
         "jenis": jenis_pesanan["jenis"],
@@ -38,7 +33,6 @@ def buat_record(keranjang, rincian, jenis_pesanan, pembayaran, kembalian):
 
 
 def cetak_struk(record):
-    """Print a styled receipt for one transaction record."""
     jenis_text = record["jenis"]
     if record["jenis"] == "dine-in":
         jenis_text += f" (Meja {record['nomor_meja']})"
@@ -66,9 +60,7 @@ def cetak_struk(record):
     table.add_row("Subtotal", "", "", f"{record['subtotal']:,}")
     table.add_row("Diskon", "", "", f"-{record['diskon']:,}")
     table.add_row("Pajak 10%", "", "", f"{record['pajak']:,}")
-    table.add_row(
-        "[bold]TOTAL[/bold]", "", "", f"[bold]{record['total']:,}[/bold]"
-    )
+    table.add_row("[bold]TOTAL[/bold]", "", "", f"[bold]{record['total']:,}[/bold]")
     table.add_row("Bayar", "", "", f"{record['pembayaran']:,}")
     table.add_row("Kembalian", "", "", f"{record['kembalian']:,}")
 
@@ -76,19 +68,16 @@ def cetak_struk(record):
 
 
 def muat_riwayat():
-    """Load the transaction history from riwayat.json."""
     return storage.load_json("riwayat.json", [])
 
 
 def simpan_riwayat(record):
-    """Append one record to riwayat.json."""
     riwayat = muat_riwayat()
     riwayat.append(record)
     storage.save_json("riwayat.json", riwayat)
 
 
 def lihat_riwayat():
-    """Print a summary of every saved transaction."""
     riwayat = muat_riwayat()
     if not riwayat:
         print("Belum ada riwayat transaksi.")
@@ -97,6 +86,5 @@ def lihat_riwayat():
     print("\n=== Riwayat Transaksi ===")
     for i, record in enumerate(riwayat, start=1):
         print(
-            f"{i}. {record['waktu']} | {record['jenis']} | "
-            f"Total Rp {record['total']:,}"
+            f"{i}. {record['waktu']} | {record['jenis']} | Total Rp {record['total']:,}"
         )

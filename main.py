@@ -1,6 +1,3 @@
-# main.py
-# Program entry point and main menu loop.
-
 import auth
 import menu
 import struk
@@ -9,7 +6,6 @@ import ui
 
 
 def alur_transaksi():
-    """Run one full transaction: cart, payment, receipt, save."""
     daftar_menu = menu.muat_menu()
     if not daftar_menu:
         ui.gagal("Menu kosong. Tambah menu dulu.")
@@ -41,7 +37,6 @@ def alur_transaksi():
 
 
 def alur_kelola_menu():
-    """Menu-management submenu. Loop until the user picks Kembali."""
     while True:
         pilihan = ui.menu_kelola()
         if pilihan is None or pilihan.startswith("5"):
@@ -59,7 +54,6 @@ def alur_kelola_menu():
 
 
 def main():
-    """Entry point: banner, login, then the main menu loop."""
     ui.tampilkan_banner()
     if not auth.login():
         return
@@ -75,6 +69,7 @@ def main():
             alur_transaksi()
         elif pilihan.startswith("3"):
             ui.tampilkan_riwayat_transaksi(struk.muat_riwayat())
+
 
 if __name__ == "__main__":
     main()

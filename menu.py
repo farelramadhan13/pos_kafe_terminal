@@ -1,32 +1,24 @@
-# menu.py
-# Menu CRUD: add, view, edit, delete menu items.
-
 import storage
 import validasi
 
-# The four allowed categories.
 KATEGORI = ["kopi", "non-kopi", "makanan", "camilan"]
 
 
 def muat_menu():
-    """Load the menu list from menu.json."""
     return storage.load_json("menu.json", [])
 
 
 def simpan_menu(daftar):
-    """Save the menu list to menu.json."""
     storage.save_json("menu.json", daftar)
 
 
 def id_baru(daftar):
-    """Return the next free id (highest id + 1)."""
     if not daftar:
         return 1
     return max(item["id"] for item in daftar) + 1
 
 
 def cari_menu(daftar, id_menu):
-    """Return the item with the given id, or None."""
     for item in daftar:
         if item["id"] == id_menu:
             return item
@@ -34,7 +26,6 @@ def cari_menu(daftar, id_menu):
 
 
 def tambah_menu():
-    """Add a new menu item. Reads input from the user."""
     daftar = muat_menu()
     print("\n=== Tambah Menu ===")
 
@@ -65,7 +56,6 @@ def tambah_menu():
 
 
 def ubah_menu():
-    """Edit an existing menu item by id."""
     daftar = muat_menu()
     if not daftar:
         print("Menu masih kosong.")
@@ -118,7 +108,6 @@ def ubah_menu():
 
 
 def hapus_menu():
-    """Delete a menu item by id, after confirmation."""
     daftar = muat_menu()
     if not daftar:
         print("Menu masih kosong.")

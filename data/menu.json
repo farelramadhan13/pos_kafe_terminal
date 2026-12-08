@@ -1,9 +1,9 @@
 [
   {
-    "id": 1,
-    "nama": "hhh",
-    "kategori": "makanan",
-    "harga": 999,
-    "stok": 4
+    "id": 2,
+    "nama": "test",
+    "kategori": "kopi",
+    "harga": 12,
+    "stok": 0
   }
 ]

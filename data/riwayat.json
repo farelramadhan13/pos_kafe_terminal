@@ -18,5 +18,25 @@
     "total": 26400,
     "pembayaran": 100000,
     "kembalian": 73600
+  },
+  {
+    "waktu": "08-12-2026 20:56:52",
+    "jenis": "takeaway",
+    "nomor_meja": null,
+    "items": [
+      {
+        "id": 2,
+        "nama": "test",
+        "harga": 12,
+        "jumlah": 1,
+        "subtotal": 12
+      }
+    ],
+    "subtotal": 12,
+    "diskon": 0,
+    "pajak": 1,
+    "total": 13,
+    "pembayaran": 13,
+    "kembalian": 0
   }
 ]

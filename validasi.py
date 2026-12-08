@@ -1,8 +1,4 @@
-# validasi.py
-# Helpers that read user input and never crash on bad input.
-
 def input_integer(prompt, minimum=None):
-    """Ask for a whole number. Repeat until the input is valid."""
     while True:
         try:
             value = int(input(prompt))
@@ -18,7 +14,6 @@ def input_integer(prompt, minimum=None):
 
 
 def input_choice(prompt, first, last):
-    """Ask for a number between `first` and `last` (inclusive)."""
     while True:
         try:
             value = int(input(prompt))
@@ -34,7 +29,6 @@ def input_choice(prompt, first, last):
 
 
 def input_non_empty(prompt):
-    """Ask for text. Repeat until the user types something."""
     while True:
         value = input(prompt).strip()
         if value == "":
@@ -44,7 +38,6 @@ def input_non_empty(prompt):
 
 
 def input_yes_no(prompt):
-    """Ask a yes/no question. Return True for 'y' and False for 't'."""
     while True:
         value = input(prompt).strip().lower()
         if value in ("y", "ya", "yes"):

@@ -1,6 +1,3 @@
-# ui.py
-# All terminal UI: banner, menus, styled status messages.
-
 import pyfiglet
 import questionary
 from rich import box
@@ -13,33 +10,27 @@ FONT = "standard"
 
 
 def tampilkan_banner():
-    """Print the cafe name as ASCII art."""
-    ascii_art = pyfiglet.figlet_format("KAFE SEDERHANA", font=FONT)
-    console.print(ascii_art, style="bold yellow")
+    ascii_art = pyfiglet.figlet_format("Kasir Kafe", font=FONT)
+    console.print(ascii_art, style="bold cyan")
 
 
 def judul(teks):
-    """Print a section title inside a rounded panel."""
     console.print(Panel(f"[bold]{teks}[/bold]", box=box.ROUNDED, border_style="green"))
 
 
 def sukses(teks):
-    """Print a green success message."""
     console.print(f"[green]\u2713 {teks}[/green]")
 
 
 def gagal(teks):
-    """Print a red error message."""
     console.print(f"[red]\u2717 {teks}[/red]")
 
 
 def info(teks):
-    """Print a cyan info message."""
     console.print(f"[cyan]{teks}[/cyan]")
 
 
 def menu_utama():
-    """Show the main menu. Return the chosen label or None."""
     return questionary.select(
         "Pilih menu:",
         choices=[
@@ -52,7 +43,6 @@ def menu_utama():
 
 
 def menu_kelola():
-    """Show the menu-management submenu. Return the chosen label or None."""
     return questionary.select(
         "Kelola menu:",
         choices=[
@@ -64,8 +54,15 @@ def menu_kelola():
         ],
     ).ask()
 
+
+def menu_riwayat_transaksi():
+    return questionary.select(
+        "Pilih Menu:",
+        choices=["1. Lihat Detail Menu", "2. Kembali"],
+    ).ask()
+
+
 def tampilkan_menu(daftar):
-    """Print the menu list as a styled table."""
     if not daftar:
         info("Menu masih kosong.")
         return
@@ -88,25 +85,20 @@ def tampilkan_menu(daftar):
 
     console.print(table)
 
+
 def tampilkan_riwayat_transaksi(riwayat):
-  
-  if not riwayat:
-    info("Belum ada riwayat transaksi")
-    return
 
-  table = Table(title="Riwayat Transaksi", show_header=True, header_style="bold cyan")
-  table.add_column("no", justify="right", style="dim")
-  table.add_column("waktu")
-  table.add_column("jenis", style="cyan")
-  table.add_column("total", justify="right")
+    if not riwayat:
+        info("Belum ada riwayat transaksi")
+        return
 
-  for i, daftar in enumerate(riwayat,start=1):
-    table.add_row(
-      str(i),
-      daftar["waktu"],
-      daftar["jenis"],
-      str(daftar["total"])
-    )
+    table = Table(title="Riwayat Transaksi", show_header=True, header_style="bold cyan")
+    table.add_column("No", justify="right", style="dim")
+    table.add_column("Waktu")
+    table.add_column("Jenis", style="cyan")
+    table.add_column("Total", justify="right")
 
-  console.print(table)
-  
+    for i, daftar in enumerate(riwayat, start=1):
+        table.add_row(str(i), daftar["waktu"], daftar["jenis"], str(daftar["total"]))
+
+    console.print(table)
