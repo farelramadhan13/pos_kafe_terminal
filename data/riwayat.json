@@ -38,5 +38,93 @@
     "total": 13,
     "pembayaran": 13,
     "kembalian": 0
+  },
+  {
+    "waktu": "08-12-2026 22:10:04",
+    "jenis": "dine-in",
+    "nomor_meja": 12,
+    "items": [
+      {
+        "id": 3,
+        "nama": "Geprek",
+        "harga": 12000,
+        "jumlah": 2,
+        "subtotal": 24000
+      },
+      {
+        "id": 4,
+        "nama": "Es Teh",
+        "harga": 3000,
+        "jumlah": 1,
+        "subtotal": 3000
+      }
+    ],
+    "subtotal": 27000,
+    "diskon": 0,
+    "pajak": 2700,
+    "total": 29700,
+    "pembayaran": 100000,
+    "kembalian": 70300
+  },
+  {
+    "waktu": "08-12-2026 22:22:46",
+    "jenis": "dine-in",
+    "nomor_meja": 1,
+    "items": [
+      {
+        "id": 4,
+        "nama": "Es Teh",
+        "harga": 3000,
+        "jumlah": 1,
+        "subtotal": 3000
+      }
+    ],
+    "subtotal": 3000,
+    "diskon": 0,
+    "pajak": 300,
+    "total": 3300,
+    "pembayaran": 4000,
+    "kembalian": 700
+  },
+  {
+    "waktu": "08-12-2026 22:29:18",
+    "jenis": "dine-in",
+    "nomor_meja": 2,
+    "items": [
+      {
+        "id": 4,
+        "nama": "Es Teh",
+        "harga": 3000,
+        "jumlah": 1,
+        "subtotal": 3000
+      }
+    ],
+    "subtotal": 3000,
+    "diskon": 0,
+    "pajak": 300,
+    "total": 3300,
+    "pembayaran": 10000,
+    "kembalian": 6700
+  },
+  {
+    "waktu": "08-12-2026 22:48:34",
+    "jenis": "takeaway",
+    "nomor_meja": null,
+    "items": [
+      {
+        "id": 4,
+        "nama": "Es Teh",
+        "harga": 3000,
+        "jumlah": 1,
+        "subtotal": 3000
+      }
+    ],
+    "subtotal": 3000,
+    "diskon": 0,
+    "pajak": 300,
+    "total": 3300,
+    "pembayaran": 4000,
+    "kembalian": 700,
+    "kasir": "kasir"
   }
 ]

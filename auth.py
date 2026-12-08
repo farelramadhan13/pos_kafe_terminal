@@ -1,6 +1,6 @@
 import pwinput
 
-USERNAME = "admin"
+AKUN = {"admin": "1234", "kasir": "5678"}
 PIN = "1234"
 MAKSIMAL_PERCOBAAN = 3
 
@@ -11,9 +11,9 @@ def login():
         username = input("Username: ").strip()
         pin = pwinput.pwinput(prompt="PIN: ", mask="*")
 
-        if username == USERNAME and pin == PIN:
+        if username in AKUN and pin == AKUN[username]:
             print("Login berhasil. Selamat datang!")
-            return True
+            return username
 
         sisa = MAKSIMAL_PERCOBAAN - percobaan
         print("Username atau PIN salah.")
@@ -21,4 +21,4 @@ def login():
             print(f"Sisa percobaan: {sisa}.")
 
     print("Percobaan habis. Program ditutup.")
-    return False
+    return None

@@ -5,5 +5,19 @@
     "kategori": "kopi",
     "harga": 12,
     "stok": 0
+  },
+  {
+    "id": 3,
+    "nama": "Geprek",
+    "kategori": "makanan",
+    "harga": 12000,
+    "stok": 8
+  },
+  {
+    "id": 4,
+    "nama": "Es Teh",
+    "kategori": "non-kopi",
+    "harga": 3000,
+    "stok": 6
   }
 ]

@@ -1,3 +1,4 @@
+import validasi
 import pyfiglet
 import questionary
 from rich import box
@@ -12,6 +13,11 @@ FONT = "standard"
 def tampilkan_banner():
     ascii_art = pyfiglet.figlet_format("Kasir Kafe", font=FONT)
     console.print(ascii_art, style="bold cyan")
+
+
+def tampilkan_logout():
+    ascii_art = pyfiglet.figlet_format("Terima Kasih", font=FONT)
+    console.print(ascii_art, style="blue")
 
 
 def judul(teks):
@@ -58,7 +64,7 @@ def menu_kelola():
 def menu_riwayat_transaksi():
     return questionary.select(
         "Pilih Menu:",
-        choices=["1. Lihat Detail Menu", "2. Kembali"],
+        choices=["1. Lihat Detail Menu", "2. Lihat Struk", "3. Kembali"],
     ).ask()
 
 
@@ -95,10 +101,43 @@ def tampilkan_riwayat_transaksi(riwayat):
     table = Table(title="Riwayat Transaksi", show_header=True, header_style="bold cyan")
     table.add_column("No", justify="right", style="dim")
     table.add_column("Waktu")
-    table.add_column("Jenis", style="cyan")
+    table.add_column("Jenis", style="blue")
     table.add_column("Total", justify="right")
 
     for i, daftar in enumerate(riwayat, start=1):
         table.add_row(str(i), daftar["waktu"], daftar["jenis"], str(daftar["total"]))
+
+    console.print(table)
+
+
+def tampilkan_detail_riwayat_transaksi(riwayat):
+
+    if not riwayat:
+        info("Belum ada riwayat transaksi")
+        return
+
+    nomor_transaksi = validasi.input_choice(
+        "Masukan Nomor Transaksi: ", 1, len(riwayat)
+    )
+
+    table = Table(
+        title=f"Detail Transaksi {nomor_transaksi}",
+        show_header=True,
+        header_style="bold cyan",
+    )
+    table.add_column("No", justify="right", style="dim")
+    table.add_column("Nama", style="blue")
+    table.add_column("Harga")
+    table.add_column("Jumlah")
+    table.add_column("Subtotal", justify="right", style="magenta")
+
+    for i, item in enumerate(riwayat[nomor_transaksi - 1]["items"], start=1):
+        table.add_row(
+            str(i),
+            item["nama"],
+            str(item["harga"]),
+            str(item["jumlah"]),
+            str(item["subtotal"]),
+        )
 
     console.print(table)

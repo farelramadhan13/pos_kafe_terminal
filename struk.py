@@ -1,20 +1,34 @@
 import datetime
-
-from rich import box
-from rich.align import Align
-from rich.console import Console
-from rich.panel import Panel
-from rich.table import Table
-
 import storage
 
+from rich.console import Console
+
 NAMA_KAFE = "KAFE SEDERHANA"
+ALAMAT = "Jl. Contoh No. 1"
+TELEPON = "Telp. 08xx-xxxx"
+LEBAR = 32
 
 console = Console()
 
 
 def waktu_sekarang():
     return datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+
+
+def rupiah(angka):
+    return f"{angka:,}".replace(",", ".")
+
+
+def baris(kiri, kanan, warna=None):
+    tulis(kiri + " " + kanan.rjust(LEBAR - len(kiri) - 1), warna)
+
+
+def tulis(teks, warna=None):
+    console.print(teks, style=warna, markup=False, highlight=False)
+
+
+def garis(simbol):
+    tulis(simbol * LEBAR, "blue")
 
 
 def buat_record(keranjang, rincian, jenis_pesanan, pembayaran, kembalian):
@@ -33,38 +47,46 @@ def buat_record(keranjang, rincian, jenis_pesanan, pembayaran, kembalian):
 
 
 def cetak_struk(record):
-    jenis_text = record["jenis"]
+    tanggal, jam = record["waktu"].split()
+
+    print()
+    garis("=")
+    tulis(NAMA_KAFE.center(LEBAR), "bold yellow")
+    tulis(ALAMAT.center(LEBAR), "dim")
+    tulis(TELEPON.center(LEBAR), "dim")
+    garis("=")
+
+    baris(tanggal, jam, "dim")
     if record["jenis"] == "dine-in":
-        jenis_text += f" (Meja {record['nomor_meja']})"
-
-    header = (
-        f"[bold yellow]{NAMA_KAFE}[/bold yellow]\n"
-        f"[dim]{record['waktu']}[/dim]\n{jenis_text}"
-    )
-    console.print(Panel(header, box=box.DOUBLE, border_style="blue"))
-
-    table = Table(show_header=True, box=box.SIMPLE)
-    table.add_column("Item", style="cyan")
-    table.add_column("Jml", justify="right")
-    table.add_column("Harga", justify="right")
-    table.add_column("Subtotal", justify="right", style="green")
+        baris("Dine-in", f"Meja {record['nomor_meja']}")
+    else:
+        tulis("Takeaway")
+    baris("Kasir", record.get("kasir", "-"))
+    garis("-")
 
     for item in record["items"]:
-        table.add_row(
-            item["nama"],
-            str(item["jumlah"]),
-            f"{item['harga']:,}",
-            f"{item['subtotal']:,}",
+        tulis(item["nama"], "cyan")
+        baris(
+            f"  {item['jumlah']} x {rupiah(item['harga'])}",
+            rupiah(item["subtotal"]),
+            "green",
         )
 
-    table.add_row("Subtotal", "", "", f"{record['subtotal']:,}")
-    table.add_row("Diskon", "", "", f"-{record['diskon']:,}")
-    table.add_row("Pajak 10%", "", "", f"{record['pajak']:,}")
-    table.add_row("[bold]TOTAL[/bold]", "", "", f"[bold]{record['total']:,}[/bold]")
-    table.add_row("Bayar", "", "", f"{record['pembayaran']:,}")
-    table.add_row("Kembalian", "", "", f"{record['kembalian']:,}")
+    garis("-")
+    baris("Subtotal", rupiah(record["subtotal"]))
+    if record["diskon"] > 0:
+        baris("Diskon", "-" + rupiah(record["diskon"]))
+    baris("Pajak 10%", rupiah(record["pajak"]))
+    garis("-")
+    baris("TOTAL", rupiah(record["total"]), "bold green")
+    baris("Tunai", rupiah(record["pembayaran"]))
+    baris("Kembali", rupiah(record["kembalian"]))
 
-    console.print(Align.center(table))
+    garis("=")
+    tulis("TERIMA KASIH".center(LEBAR), "bold yellow")
+    tulis("Silakan datang kembali".center(LEBAR), "dim")
+    garis("=")
+    print("\n")
 
 
 def muat_riwayat():
